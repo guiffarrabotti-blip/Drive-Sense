@@ -1,54 +1,54 @@
 # DriveSense
 
-Protótipo educacional de monitoramento de atenção do motorista com visão computacional. O sistema analisa a imagem de uma câmera, identifica sinais de sonolência e distração e organiza eventos em painéis de acompanhamento de viagens e frotas.
+An educational driver-attention monitoring prototype using computer vision. The system analyzes camera footage for signs of drowsiness and distraction, generates alerts, and organizes events in dashboards for trip and fleet monitoring.
 
-**Contexto:** projeto desenvolvido para uma feira de ciências e tecnologia.
+**Context:** Developed for a science and technology fair.
 
-> O DriveSense é um protótipo experimental. Não é um dispositivo de segurança veicular e não substitui a atenção do motorista.
+> DriveSense is an experimental prototype. It is not a vehicle safety device and does not replace the driver's attention.
 
-## Funcionalidades
+## Features
 
-- Monitoramento por câmera com indicadores de atenção e alertas.
-- Painel do motorista com linha do tempo e resumo da viagem.
-- Gestão de veículos, viagens e relatórios no painel de administração.
-- Calibração individual dos parâmetros de detecção.
-- Comandos de setas por gestos de mão e integração opcional com Arduino Uno.
-- Modo simulado para demonstrações sem webcam.
+- Camera monitoring with attention indicators and alerts.
+- Driver dashboard with a timeline and trip summary.
+- Fleet, vehicle, trip, and report management through the administration dashboard.
+- Individual calibration of detection parameters.
+- Hand gestures for turn indicators and optional Arduino Uno integration.
+- Simulation mode for demonstrations without a webcam.
 
-## Tecnologias
+## Technology stack
 
-| Componente | Tecnologia |
+| Component | Technology |
 | --- | --- |
 | Backend | Python, Flask |
-| Visão computacional | OpenCV, MediaPipe |
+| Computer vision | OpenCV, MediaPipe |
 | Interface | HTML, CSS, JavaScript, Chart.js |
-| Dados | SQLite |
-| Hardware opcional | Arduino Uno, comunicação serial |
+| Data | SQLite |
+| Optional hardware | Arduino Uno, serial communication |
 
-## Estrutura
+## Project structure
 
-O código está no arquivo `drivesense-github.zip`, dentro da pasta `drivesense/`.
+The source code is packaged in `drivesense-github.zip`, inside the `drivesense/` directory.
 
 ```text
 drivesense/
-├── backend/        # Aplicação, detecção, calibração e dados
-│   └── models/     # Modelos do MediaPipe
-├── frontend/       # Páginas e recursos da interface
-├── arduino/        # Projeto para Arduino Uno
-├── database/       # Dados locais gerados pela aplicação
+├── backend/        # Application, detection, calibration, and data
+│   └── models/     # MediaPipe models
+├── frontend/       # Interface pages and resources
+├── arduino/        # Arduino Uno sketch
+├── database/       # Local application data
 ├── requirements.txt
 └── README.md
 ```
 
-## Executar localmente
+## Local setup
 
-### Requisitos
+### Requirements
 
-- Python 3.10 a 3.12
-- Webcam para monitoramento real
-- Arduino Uno, opcional para a integração com LEDs
+- Python 3.10 to 3.12
+- A webcam for live monitoring
+- An optional Arduino Uno for LED integration
 
-Extraia o ZIP e entre na pasta `drivesense/`. Crie um ambiente virtual e instale as dependências.
+Extract the ZIP and open a terminal in the `drivesense/` directory. Create a virtual environment and install the dependencies.
 
 **Windows**
 
@@ -59,7 +59,7 @@ python -m pip install -r requirements.txt
 python backend/app.py
 ```
 
-**Linux ou macOS**
+**Linux or macOS**
 
 ```bash
 python3 -m venv .venv
@@ -68,30 +68,35 @@ python -m pip install -r requirements.txt
 python backend/app.py
 ```
 
-Para uma demonstração sem câmera, inicie com `python backend/app.py --sim`.
+For a demonstration without a camera, run `python backend/app.py --sim`.
 
-Os modelos do MediaPipe ficam em `backend/models/`. O modelo da mão pode ser baixado automaticamente na primeira execução. Caso os modelos estejam ausentes, consulte os links de download no README incluído no ZIP.
+Open the address displayed by the server in your browser.
 
-Abra no navegador o endereço exibido pelo servidor.
+### MediaPipe models
 
-## Navegação
+Models are stored in `backend/models/`. The hand model can be downloaded automatically on first launch. If models are missing, download them from the following locations and save them under the indicated names.
 
-| Rota | Descrição |
+- [Face Landmarker](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) as `face_landmarker.task`
+- [Hand Landmarker](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) as `hand_landmarker.task`
+
+## Application routes
+
+| Route | Description |
 | --- | --- |
-| `/` | Página de apresentação |
-| `/app` | Painel do motorista |
-| `/viagem` | Histórico e detalhes das viagens |
-| `/admin` | Administração de frota, câmera e calibração |
-| `/login` | Acesso de clientes |
+| `/` | Project presentation page |
+| `/app` | Driver dashboard |
+| `/viagem` | Trip history and details |
+| `/admin` | Fleet, camera, and calibration management |
+| `/login` | Client access |
 
-No painel de administração é possível selecionar a câmera, testar a fonte e ajustar a calibração. O modo de demonstração utiliza dados de GPS simulados.
+The administration dashboard allows users to select and test the camera source and adjust calibration. Demonstration trips use simulated GPS data.
 
-## Arduino
+## Arduino integration
 
-O sketch está em `arduino/drivesense/drivesense.ino`. Abra-o na Arduino IDE e carregue-o na placa Uno. A integração é opcional e permite visualizar os estados por LEDs. Feche o Monitor Serial da IDE antes de iniciar a aplicação.
+Open `arduino/drivesense/drivesense.ino` in the Arduino IDE and upload it to an Arduino Uno. The optional integration displays system states through LEDs. Close the IDE's Serial Monitor before starting the application.
 
-## Limitações e privacidade
+## Limitations and privacy
 
-A detecção depende da iluminação, do posicionamento da câmera e da calibração. O FleetScore é experimental e não avalia a capacidade de dirigir. Mapas e alguns recursos gráficos dependem de conexão com a internet.
+Detection depends on lighting, camera placement, and calibration. FleetScore is experimental and does not assess driving ability. Maps and some chart features require an internet connection.
 
-A opção de foto de evento pode armazenar imagens do motorista localmente. Obtenha consentimento antes de usar a câmera com outras pessoas e apague as imagens após a demonstração.
+The event photo option can store images of the driver locally. Obtain consent before using the camera with other people and delete stored images after the demonstration.
